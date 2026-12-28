@@ -89,6 +89,7 @@ export class AuraGlow {
     this.canvas = canvas; this.maxRatio = maxRatio;
     if (shape) this.shape = shape;
     this.assign(rest);
+    this.wheel = waves(this.settings.palette);
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
     if (!gl) throw new Error('This browser does not support WebGL2.');
     this.gl = gl;
