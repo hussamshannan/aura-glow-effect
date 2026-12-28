@@ -49,7 +49,7 @@ interface Options {
   wave?: number;        // 1     how much of the wheel is seen at once
   blur?: number;        // 40    softness between colours
   light?: number;       // 0     wide light, 0 to 1
-  grain?: number;       // 0     film grain, 0 to 1
+  grain?: number;       // 0.37  film grain, 0 to 1. 0 is clean
   fit?: number;         // 0.84  part of the canvas that is filled
   maxRatio?: number;    // 2     constructor only
 }
@@ -61,7 +61,7 @@ type Shape =
   | { stripes: number; gap?: number }                                            // always fills the canvas
   | ((pen: CanvasRenderingContext2D, width: number, height: number) => void);    // in canvas pixels
 type Stop = [at: number, color: '#rrggbb'];                                      // at: 0 to 1, a wheel
-const PALETTES: { flame; dusk; rose; sea; aurora; violet; gold; mono };
+const PALETTES: { flame; rose; sea; aurora; violet; gold; mono };
 const NIGHT: Partial<Settings>;                                                  // the look for a black page
 function colorAt(stops: Stop[], at: number): [r, g, b];                          // 0 to 1
 

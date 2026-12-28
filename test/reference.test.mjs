@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { colorAt, FILM, PALETTES, PROJECT, WAVES, waves } from '../dist/reference.js';
+import { colorAt, FILM, PALETTES, PROJECT, PROJECT_COLORS, WAVES, waves } from '../dist/reference.js';
 
 const near = (a, b, by) => a.forEach((v, i) => assert.ok(Math.abs(v - b[i]) <= by, `${a} is not ${b}`));
 
 test('every palette is a wheel: places in order, colours that can be read', () => {
-  for (const [name, stops] of Object.entries(PALETTES)) {
+  for (const [name, stops] of Object.entries({ ...PALETTES, night: PROJECT_COLORS })) {
     stops.forEach(([at, color], i) => { assert.ok(at >= 0 && at < 1 && (i === 0 || at > stops[i - 1][0]), name); assert.match(color, /^#[0-9a-f]{6}$/); });
   }
 });
@@ -16,11 +16,11 @@ test('the wheel joins at its ends and hits its stops', () => {
   }
   near(colorAt([[0, '#000000'], [0.5, '#ffffff']], 0.25), [0.5, 0.5, 0.5], 1e-9);
   near(colorAt([[0, '#000000'], [0.5, '#ffffff']], 0.75), [0.5, 0.5, 0.5], 1e-9);
-  near(colorAt(PALETTES.dusk, 0.051), [1, 1, 84 / 255], 1e-9);
+  near(colorAt(PROJECT_COLORS, 0.051), [1, 1, 84 / 255], 1e-9);
 });
 test('eight waves, blurred like the original, add up to the blurred wheel', () => {
   const soft = PROJECT.blur / FILM.wave; // as a part of a turn
-  for (const [name, stops] of Object.entries(PALETTES)) {
+  for (const [name, stops] of Object.entries({ ...PALETTES, night: PROJECT_COLORS })) {
     const { mean, cos, sin } = waves(stops);
     for (let at = 0; at < 1; at += 0.05) {
       const direct = [0, 0, 0];

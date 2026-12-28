@@ -42,11 +42,11 @@ export type Stop = readonly [at: number, color: string];
 const AT = [0.048, 0.062, 0.181, 0.387, 0.495, 0.604, 0.64, 0.821, 0.943] as const;
 /** A dark start, two colours that warm up, a bright one, white, white, two that cool down, almost black. */
 const make = (...colors: string[]): Stop[] => AT.map((at, i) => [at, colors[i] ?? '#ffffff'] as const);
+/** The colours saved in the project file. Only NIGHT uses them. */
+export const PROJECT_COLORS: readonly Stop[] = [[0.051, '#ffff54'], [0.27, '#ffc600'], [0.413, '#dfe6ff'], [0.658, '#233b92'], [0.839, '#000000']];
 export const PALETTES = {
   /** The colours of the video. */
   flame: make('#721600', '#ff2701', '#fe6709', '#fbff17', '#fffaff', '#faffff', '#788bff', '#1a276b', '#200711'),
-  /** The colours saved in the project file. */
-  dusk: [[0.051, '#ffff54'], [0.27, '#ffc600'], [0.413, '#dfe6ff'], [0.658, '#233b92'], [0.839, '#000000']] as Stop[],
   rose: make('#4a0626', '#f5125f', '#ff6a8d', '#ffd0c2', '#fff6f4', '#fbf6ff', '#b69cf7', '#4b2f9c', '#170a2c'),
   sea: make('#04284a', '#0060ff', '#00a6ff', '#4dfff0', '#f2fffb', '#f3fdff', '#7fc4e8', '#125a7c', '#04141f'),
   aurora: make('#032b2a', '#00a878', '#3ddc84', '#d8ff5c', '#fbfff0', '#f6fbff', '#a08cf5', '#3b2a94', '#0b0a24'),

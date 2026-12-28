@@ -47,7 +47,7 @@ export interface Settings {
     blur: number;
     /** Wide light on top of the bright colours, 0 to 1. The project file has 1. */
     light: number;
-    /** Film grain, 0 to 1. The project file has 0.7. */
+    /** Film grain, 0 to 1. 0 is clean. The project file has 0.7. */
     grain: number;
     /** The wheel of colours: up to 16 stops, the last one joins the first. */
     palette: readonly Stop[];
@@ -59,7 +59,7 @@ export interface Options extends Partial<Settings> {
     /** Most device pixels per CSS pixel. */
     maxRatio?: number;
 }
-/** The look of the video. */
+/** The look of the video, with a little film grain. */
 export declare const DEFAULTS: Readonly<Settings>;
 /** The look of the project file: made for a black page. */
 export declare const NIGHT: Readonly<Partial<Settings>>;

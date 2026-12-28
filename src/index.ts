@@ -1,4 +1,4 @@
-import { FILM, PALETTES, PROJECT, waves, type Stop } from './reference.js';
+import { FILM, PALETTES, PROJECT, PROJECT_COLORS, waves, type Stop } from './reference.js';
 import { SHADERS, VERTEX } from './shaders.js';
 export { colorAt, FILM, PALETTES, PROJECT, type Stop } from './reference.js';
 
@@ -34,7 +34,7 @@ export interface Settings {
   blur: number;
   /** Wide light on top of the bright colours, 0 to 1. The project file has 1. */
   light: number;
-  /** Film grain, 0 to 1. The project file has 0.7. */
+  /** Film grain, 0 to 1. 0 is clean. The project file has 0.7. */
   grain: number;
   /** The wheel of colours: up to 16 stops, the last one joins the first. */
   palette: readonly Stop[];
@@ -46,10 +46,10 @@ export interface Options extends Partial<Settings> {
   /** Most device pixels per CSS pixel. */
   maxRatio?: number;
 }
-/** The look of the video. */
-export const DEFAULTS: Readonly<Settings> = { turn: PROJECT.turn, reach: PROJECT.reach, inner: 1, outer: 0, edge: PROJECT.edge, warp: 1, wave: 1, blur: PROJECT.blur, light: 0, grain: 0, palette: PALETTES.flame, fit: 0.84 };
+/** The look of the video, with a little film grain. */
+export const DEFAULTS: Readonly<Settings> = { turn: PROJECT.turn, reach: PROJECT.reach, inner: 1, outer: 0, edge: PROJECT.edge, warp: 1, wave: 1, blur: PROJECT.blur, light: 0, grain: 0.37, palette: PALETTES.flame, fit: 0.84 };
 /** The look of the project file: made for a black page. */
-export const NIGHT: Readonly<Partial<Settings>> = { palette: PALETTES.dusk, outer: 1, light: 1, grain: 0.7, fit: 0.6 };
+export const NIGHT: Readonly<Partial<Settings>> = { palette: PROJECT_COLORS, outer: 1, light: 1, grain: 0.7, fit: 0.6 };
 const FONT = '"Helvetica Neue", Arimo, Helvetica, Arial, sans-serif';
 
 interface Target { texture: WebGLTexture; frame: WebGLFramebuffer; width: number; height: number }
@@ -120,8 +120,8 @@ export class AuraGlow {
     const now = this.settings;
     if (shape) { this.shape = shape; void this.fetchFont(); }
     const form = (['inner', 'outer', 'edge', 'warp', 'wave', 'blur', 'fit'] as const).some((k) => now[k] !== old[k]);
-    const over = (one: Settings): boolean => one.light > 0 || one.grain > 0; // these need one picture more
-    if (shape || form || over(now) !== over(old)) this.build();
+    const extra = (one: Settings): string => `${one.light > 0}${one.grain > 0}`; // these need pictures of their own
+    if (shape || form || extra(now) !== extra(old)) this.build();
     this.draw();
   }
 
@@ -250,8 +250,8 @@ export class AuraGlow {
     this.pass('waves', raw, { grid: this.corners() }, { span, middle, shift: FILM.shift, warp: s.warp, cell: FILM.cell, size: FILM.size, height: FILM.wave / Math.max(0.01, s.wave) });
     const ripples = raw.map((one) => { const to = this.target(w, h); this.soft(one, to, spare, (s.blur * w) / span[0]!); return to; });
 
-    const over = s.light > 0 || s.grain > 0, k = Math.max(1, 8 * unit);
-    this.parts = { map, waves: ripples, scene: over ? this.target(W, H, false) : null, half: over ? this.target(W / 2, H / 2, false) : null, glow: over ? [this.target(W / k, H / k), this.target(W / k, H / k)] : null };
+    const lit = s.light > 0, over = lit || s.grain > 0, k = Math.max(1, 8 * unit);
+    this.parts = { map, waves: ripples, scene: over ? this.target(W, H, false) : null, half: lit ? this.target(W / 2, H / 2, false) : null, glow: lit ? [this.target(W / k, H / k), this.target(W / k, H / k)] : null };
   }
   private draw(): void {
     const { parts, settings: s, wheel } = this;
@@ -259,14 +259,14 @@ export class AuraGlow {
     const [w0, w1, w2, w3] = parts.waves as [Target, Target, Target, Target];
     const time = s.turn ? this.time / s.turn : 0;
     this.pass('paint', parts.scene, { map: parts.map.texture, w0: w0.texture, w1: w1.texture, w2: w2.texture, w3: w3.texture }, { time: time - Math.floor(time), reach: s.reach / PROJECT.turn, line: 1 - Math.min(1, s.outer * 5), tint: wheel.mean.map((v) => v / Math.max(...wheel.mean, 0.01)), mean: wheel.mean, cosine: wheel.cos, sine: wheel.sin });
-    if (!parts.scene || !parts.half || !parts.glow) return;
-    const [a, b] = parts.glow;
-    if (s.light > 0) {
+    if (!parts.scene) return;
+    if (parts.half && parts.glow) {
+      const [a, b] = parts.glow;
       this.pass('copy', parts.half, { source: parts.scene.texture });
       this.pass('pick', a, { source: parts.half.texture }, { threshold: PROJECT.threshold });
       this.soft(a, a, b, (PROJECT.radius * 0.42 * this.unit * a.width) / this.canvas.width);
     }
-    this.pass('final', null, { source: parts.scene.texture, glow: a.texture }, { light: s.light, grain: s.grain, frame: Math.floor(this.time * 30) % 512, unit: Math.max(1, this.unit) });
+    this.pass('final', null, { source: parts.scene.texture, glow: (parts.glow?.[0] ?? parts.scene).texture }, { light: parts.glow ? s.light : 0, grain: s.grain, frame: Math.floor(this.time * 30) % 512, unit: Math.max(1, this.unit) });
   }
 
   /* ---- WebGL ---- */

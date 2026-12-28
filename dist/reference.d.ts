@@ -34,11 +34,11 @@ export declare const FILM: {
 };
 /** A colour, and its place on the wheel from 0 to 1. The end joins the start. */
 export type Stop = readonly [at: number, color: string];
+/** The colours saved in the project file. Only NIGHT uses them. */
+export declare const PROJECT_COLORS: readonly Stop[];
 export declare const PALETTES: {
     /** The colours of the video. */
     flame: Stop[];
-    /** The colours saved in the project file. */
-    dusk: Stop[];
     rose: Stop[];
     sea: Stop[];
     aurora: Stop[];

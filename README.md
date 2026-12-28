@@ -93,7 +93,7 @@ Pass these to the constructor, to `aura.set({ … })` at any time, or as props i
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `palette` | `PALETTES.flame` | The wheel of colours. Also: `dusk`, `rose`, `sea`, `aurora`, `violet`, `gold`, `mono` |
+| `palette` | `PALETTES.flame` | The wheel of colours. Also: `rose`, `sea`, `aurora`, `violet`, `gold`, `mono` |
 | `turn` | `3` | Seconds until the colours are back where they started. Less than 0 turns the other way |
 | `reach` | `1.4` | How far the edges run ahead of the middle, in seconds of the original. `0` is a plain gradient |
 | `inner` | `1` | Width of the glow from the edges inward. It already fits the thickness of the shape |
@@ -103,7 +103,7 @@ Pass these to the constructor, to `aura.set({ … })` at any time, or as props i
 | `wave` | `1` | How much of the wheel you see at once |
 | `blur` | `40` | Softness between the colours |
 | `light` | `0` | A wide light on top of the bright colours, 0 to 1 |
-| `grain` | `0` | Film grain, 0 to 1 |
+| `grain` | `0.37` | Film grain, 0 to 1. `0` is clean |
 | `fit` | `0.84` | Part of the canvas that the shape fills |
 
 `maxRatio` (default 2) is the most device pixels per CSS pixel. It is for the constructor only.

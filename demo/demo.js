@@ -42,7 +42,7 @@ const scenes = [
   { id: 'curtain', name: 'Curtain', short: '⫴', say: 'A curtain of flames', shape: { stripes: 7 } },
   { id: 'arabic', name: 'Arabic', short: 'ن', lang: 'ar', say: 'نور', text: 'نور', font: 'lalezar', fit: 0.76, look: { palette: PALETTES.sea } },
   { id: 'night', name: 'Night', short: '☾', say: 'A bolt of lightning with a glow around it', shape: bolt, day: false, look: { ...NIGHT, fit: 0.6 } },
-  { id: 'serif', name: 'Serif', short: 'g', say: 'glow', text: 'glow', font: 'serif', fit: 0.76, look: { palette: PALETTES.rose } },
+  { id: 'number', name: 'Number', short: '5', say: '5', text: '5', font: 'grotesk', fit: 0.78, look: { palette: PALETTES.rose } },
   { id: 'yours', name: 'Yours', short: '+', say: 'You', text: 'You', font: 'unbounded', fit: 0.78, look: { palette: PALETTES.violet } },
 ];
 const YOURS = scenes.length - 1;
@@ -51,10 +51,14 @@ const plain = (one) => ({ ...DEFAULTS, ...one.look, fit: one.fit ?? one.look?.fi
 const tracking = (one) => one.tracking ?? FONTS[one.font][1].tracking;
 
 /* ---- What a visitor changes is kept in this browser ---- */
-const KEY = 'aura-glow-demo-1';
+const KEY = 'aura-glow-demo-2';
 const NUMBERS = Object.keys(DEFAULTS).filter((k) => k !== 'palette');
 let saved = {};
-try { saved = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { /* private window */ }
+try {
+  const old = JSON.parse(localStorage.getItem('aura-glow-demo-1')); // from before the film grain: everything but the grain still counts
+  for (const look of Object.values(old?.looks ?? {})) delete look.grain;
+  saved = JSON.parse(localStorage.getItem(KEY)) ?? old ?? {};
+} catch { /* private window */ }
 for (const one of scenes) {
   one.first = one.font;
   one.now = plain(one);
