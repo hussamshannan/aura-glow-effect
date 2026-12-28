@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aura glow effect demo</title>
+<meta name="description" content="Flowing colour that follows the edges of any shape. Try it with your own words or logo and tweak it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700&family=Lalezar&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@700&family=Pacifico&family=Rozha+One&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="style.css?v=09139f48">
+<script type="importmap">{"imports":{"../dist/index.js":"../dist/index.js?v=9ba425b1","../dist/shaders.js":"../dist/shaders.js?v=6f835f16","../dist/reference.js":"../dist/reference.js?v=bc5f0ad1","./end.js":"./end.js?v=f6496798"}}</script>
+</head>
+<body class="day loading">
+<h1 class="sr">Aura glow effect</h1>
+<div id="room" aria-hidden="true"></div>
+<div id="film"><canvas id="stage" role="img" aria-label="Aura"></canvas></div>
+<div id="hover" aria-hidden="true"></div>
+
+<header>
+  <strong>Aura glow</strong>
+  <p><span class="wide">Flowing colour that follows the edges of any shape.<br></span><span class="fine">Scroll, drag the ruler or click the picture.</span><span class="touch">Swipe or tap the picture.</span></p>
+  <div class="menu">
+    <button id="tweak" aria-expanded="false" aria-controls="panel">Tweak</button>
+    <button id="type" class="wide">Use your logo</button>
+    <a class="wide" href="https://hussamshannan.github.io/text-glow-effect/">Text glow</a>
+    <a href="https://hussam-shannan.dev">Portfolio</a>
+  </div>
+</header>
+
+<div id="ruler">
+  <canvas id="ticks" aria-hidden="true"></canvas>
+  <input id="scrub" type="range" min="0" max="720" step="0.05" value="0" aria-label="Move through the colours, frame by frame">
+  <nav id="nav" aria-label="Shapes"></nav>
+</div>
+
+<footer>
+  <small id="note" role="status"></small>
+  <div class="acts">
+    <button id="pause" aria-pressed="false">Pause</button>
+    <button id="slow" class="wide" aria-pressed="false">Slow motion</button>
+    <button id="full">Full screen</button>
+    <button id="code" aria-expanded="false" aria-controls="end">Get the code</button>
+  </div>
+  <output id="frame" class="wide"></output>
+</footer>
+
+<section id="end" aria-label="Get the effect">
+  <div id="name" role="img" aria-label="Hussam Shannan"></div>
+  <div id="touch"></div>
+  <div class="take">
+    <h2>Give your own logo an aura. It’s free.</h2>
+    <nav aria-label="Links">
+      <a href="https://hussam-shannan.dev">Portfolio</a><a href="https://www.linkedin.com/in/hussam-shannan">LinkedIn</a><a href="https://github.com/hussamshannan/aura-glow-effect">GitHub</a>
+      <a href="https://hussamshannan.github.io/text-glow-effect/">Text glow</a><a href="https://github.com/hussamshannan/aura-glow-effect#how-it-works">How it works</a><a href="https://github.com/hussamshannan/aura-glow-effect/blob/main/prompt.md">Guide for AI</a>
+    </nav>
+    <p><code id="command">npm install github:hussamshannan/aura-glow-effect</code><button id="copy-command">Copy</button></p>
+  </div>
+  <div class="foot"><span>Original effect: @editbymmh</span><button id="end-start">To the start</button></div>
+</section>
+
+<aside id="panel" aria-label="Tweak the effect" hidden>
+  <div class="acts">
+    <button id="reset">Reset</button>
+    <button id="copy" class="wide">Copy settings</button>
+    <button id="close">Close</button>
+  </div>
+  <div id="rows"></div>
+</aside>
+<script type="module" src="demo.js?v=8265df0c"></script>
+</body>
+</html>

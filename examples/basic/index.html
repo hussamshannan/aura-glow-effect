@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>aura-glow-effect: the smallest page</title>
+<style>
+  body { margin: 0; background: #f3f7fb; }
+  #aura { display: block; width: 100%; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="aura" role="img" aria-label="Hello"></canvas>
+<script type="module">
+  import { AuraGlow } from '../../dist/index.js'; // in your project: from 'aura-glow-effect'
+
+  const aura = new AuraGlow(document.getElementById('aura'), { shape: 'Hello', fit: 0.7 });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) aura.play();
+</script>
+</body>
+</html>
