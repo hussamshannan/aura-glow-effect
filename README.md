@@ -98,7 +98,7 @@ Pass these to the constructor, to `aura.set({ … })` at any time, or as props i
 | `reach` | `1.4` | How far the edges run ahead of the middle, in seconds of the original. `0` is a plain gradient |
 | `inner` | `1` | Width of the glow from the edges inward. It already fits the thickness of the shape |
 | `outer` | `0` | Glow around the shape, 0 to 1. Best on black |
-| `edge` | `4` | Softness of the thin line on the edge |
+| `edge` | `1.5` | Softness of the thin line on the edge. The original has `4` |
 | `warp` | `1` | How much the bands of colour are bent |
 | `wave` | `1` | How much of the wheel you see at once |
 | `blur` | `40` | Softness between the colours |

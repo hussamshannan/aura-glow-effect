@@ -24,7 +24,7 @@ export interface Settings {
   inner: number;
   /** Glow around the shape, 0 to 1. The video has none, the project file has 1. */
   outer: number;
-  /** Softness of the edge line, in pixels of the original. */
+  /** Softness of the edge line, in pixels of the original, which has 4. */
   edge: number;
   /** How much the colours are bent, 1 is the original. */
   warp: number;
@@ -47,7 +47,7 @@ export interface Options extends Partial<Settings> {
   maxRatio?: number;
 }
 /** The look of the video, with a little film grain. */
-export const DEFAULTS: Readonly<Settings> = { turn: PROJECT.turn, reach: PROJECT.reach, inner: 1, outer: 0, edge: PROJECT.edge, warp: 1, wave: 1, blur: PROJECT.blur, light: 0, grain: 0.37, palette: PALETTES.flame, fit: 0.84 };
+export const DEFAULTS: Readonly<Settings> = { turn: PROJECT.turn, reach: PROJECT.reach, inner: 1, outer: 0, edge: 1.5, warp: 1, wave: 1, blur: PROJECT.blur, light: 0, grain: 0.37, palette: PALETTES.flame, fit: 0.84 };
 /** The look of the project file: made for a black page. */
 export const NIGHT: Readonly<Partial<Settings>> = { palette: PROJECT_COLORS, outer: 1, light: 1, grain: 0.7, fit: 0.6 };
 const FONT = '"Helvetica Neue", Arimo, Helvetica, Arial, sans-serif';

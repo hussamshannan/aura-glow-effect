@@ -2,7 +2,7 @@ import { FILM, PALETTES, PROJECT, PROJECT_COLORS, waves } from './reference.js';
 import { SHADERS, VERTEX } from './shaders.js';
 export { colorAt, FILM, PALETTES, PROJECT } from './reference.js';
 /** The look of the video, with a little film grain. */
-export const DEFAULTS = { turn: PROJECT.turn, reach: PROJECT.reach, inner: 1, outer: 0, edge: PROJECT.edge, warp: 1, wave: 1, blur: PROJECT.blur, light: 0, grain: 0.37, palette: PALETTES.flame, fit: 0.84 };
+export const DEFAULTS = { turn: PROJECT.turn, reach: PROJECT.reach, inner: 1, outer: 0, edge: 1.5, warp: 1, wave: 1, blur: PROJECT.blur, light: 0, grain: 0.37, palette: PALETTES.flame, fit: 0.84 };
 /** The look of the project file: made for a black page. */
 export const NIGHT = { palette: PROJECT_COLORS, outer: 1, light: 1, grain: 0.7, fit: 0.6 };
 const FONT = '"Helvetica Neue", Arimo, Helvetica, Arial, sans-serif';

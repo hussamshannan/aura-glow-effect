@@ -44,7 +44,7 @@ interface Options {
   reach?: number;       // 1.4   how far the edges run ahead
   inner?: number;       // 1     width of the glow inside
   outer?: number;       // 0     glow around, 0 to 1
-  edge?: number;        // 4     softness of the edge line
+  edge?: number;        // 1.5   softness of the edge line, the original has 4
   warp?: number;        // 1     how much the bands bend
   wave?: number;        // 1     how much of the wheel is seen at once
   blur?: number;        // 40    softness between colours

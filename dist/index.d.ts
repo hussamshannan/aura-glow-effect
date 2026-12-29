@@ -37,7 +37,7 @@ export interface Settings {
     inner: number;
     /** Glow around the shape, 0 to 1. The video has none, the project file has 1. */
     outer: number;
-    /** Softness of the edge line, in pixels of the original. */
+    /** Softness of the edge line, in pixels of the original, which has 4. */
     edge: number;
     /** How much the colours are bent, 1 is the original. */
     warp: number;
